@@ -1,4 +1,3 @@
-// --- STATE ---
 
 const state = {
   products: PRODUCTS, // The list of all products from data.js
@@ -6,17 +5,17 @@ const state = {
 };
 
 
-
 const productListEl = document.getElementById('product-list');
 const cartItemsEl = document.getElementById('cart-items');
 const cartTotalEl = document.getElementById('cart-total');
 
-// RENDER FUNCTIONS
+
+
 /**
  * Renders the list of products in the main content area.
  */
 function renderProducts() {
-  
+  // Clear existing products to avoid duplication
   productListEl.innerHTML = '';
   
   state.products.forEach(product => {
@@ -98,9 +97,8 @@ function removeFromCart(productId) {
   renderCart();
 }
 
-
 function setupEventListeners() {
- 
+  
   productListEl.addEventListener('click', (event) => {
     if (event.target.classList.contains('add-to-cart-btn')) {
       const productId = Number(event.target.dataset.productId);
@@ -108,7 +106,7 @@ function setupEventListeners() {
     }
   });
 
-
+  
   cartItemsEl.addEventListener('click', (event) => {
     if (event.target.classList.contains('remove-btn')) {
       const productId = Number(event.target.dataset.productId);
